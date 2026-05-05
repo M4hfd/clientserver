@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическая работа №12</title>
+    <!-- Подключение jQuery (Пункт 2) -->
+    <script src="https://googleapis.com"></script>
+</head>
+<body>
+
+    <h2>Форма регистрации</h2>
+    <!-- Форма (Пункт 1) -->
+    <form id="userForm">
+        Имя:<br>
+        <input type="text" name="firstname" id="firstname" required>
+        <br>
+        Фамилия:<br>
+        <input type="text" name="lastname" id="lastname" required>
+        <br><br>
+        <input type="submit" value="Отправить">
+    </form>
+
+    <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+
+    <script>
+        // Функция AJAX (Пункт 3)
+        $(document).ready(function() {
+            $('#userForm').on('submit', function(e) {
+                e.preventDefault(); // Отмена стандартной отправки
+
+                // Простейшая проверка на стороне клиента
+                let fname = $('#firstname').val();
+                if(fname.length < 2) {
+                    alert("Имя слишком короткое");
+                    return;
+                }
+
+                $.ajax({
+                    url: 'server.php',
+                    type: 'POST',
+                    data: $(this).serialize(), // Собираем все данные формы
+                    success: function(response) {
+                        $('#result').html("Ответ сервера: " + response);
+                    },
+                    error: function() {
+                        alert("Ошибка при отправке данных");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
